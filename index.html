@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Have You Ever? For &amp; Since</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Nunito:wght@500;700;800;900&display=swap">
+<style>
+/* Layout: "record breakers" magazine — ocean-blue header with timeline stripe; ever/never in green/pink, for/since in two blues; health compound nouns in red; one activity per tab */
+:root{
+  --bg:#f1f5f9; --panel:#ffffff; --ink:#18222e; --muted:#5a6676; --line:#d8e1ea;
+  --ocean:#0b5a8a; --ocean-soft:#dbeaf5; --ever:#1e8a4c; --ever-soft:#dcf3e5; --never:#d0336b; --never-soft:#fbe0ea;
+  --for:#6a3fc4; --for-soft:#ebe3fb; --since:#d47a0b; --since-soft:#fff0d6; --health:#c0392b; --health-soft:#fbe1de; --gold:#f2b01e;
+  --ok:#1e8a4c; --ok-soft:#dcf3e5; --no:#c2410c; --no-soft:#fde7da;
+  --display:"Archivo Black", "Arial Black", system-ui, sans-serif;
+  --body:"Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#10161d; --panel:#18212b; --ink:#e9f0f6; --muted:#a2b0bf; --line:#2b3846;
+  --ocean:#6fb6e8; --ocean-soft:#172c3d; --ever:#4fd18a; --ever-soft:#173225; --never:#ff86b0; --never-soft:#3a1d29;
+  --for:#b59cff; --for-soft:#2a2244; --since:#ffb253; --since-soft:#3a2a12; --health:#ff8577; --health-soft:#3a1f1c; --gold:#ffc84d;
+  --ok:#4fd18a; --ok-soft:#173225; --no:#ff8f5a; --no-soft:#3a2418; color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+.inner{max-width:1060px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top{background:#0b5a8a;color:#fff;padding-top:env(safe-area-inset-top,0px)}
+.top .inner{padding-block:22px 18px}
+.eyebrow{font-weight:900;letter-spacing:.1em;text-transform:uppercase;font-size:.78rem;color:#ffd27a}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(1.9rem,6vw,3.1rem);line-height:1.02;margin:6px 0}
+.top p{margin:0;opacity:.92;max-width:64ch}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav .inner{display:flex;gap:8px;overflow-x:auto;padding-block:10px;align-items:center}
+.grp{flex:none;font-weight:900;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-left:6px}
+.tab{flex:none;font:800 .93rem var(--body);padding:7px 13px;border-radius:999px;border:2px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;white-space:nowrap}
+.tab[aria-selected="true"]{background:var(--ocean);color:var(--bg);border-color:var(--ocean)}
+.tab.f[aria-selected="true"]{background:var(--for);border-color:var(--for);color:var(--bg)}
+.tab.h[aria-selected="true"]{background:var(--health);border-color:var(--health);color:#fff}
+button{font-family:var(--body)}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+main .inner{padding-block:24px 56px}
+h2{font-family:var(--display);font-weight:400;font-size:1.7rem;line-height:1.12;margin:0 0 8px;text-wrap:balance}
+h3{font-weight:900;font-size:1.2rem;margin:0 0 6px}
+.hint{color:var(--muted);margin:0 0 18px;max-width:68ch}
+.es{font-style:italic}
+.stack{display:grid;gap:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{font:800 1rem var(--body);padding:10px 18px;border-radius:12px;border:2px solid var(--ink);background:var(--panel);color:var(--ink);cursor:pointer}
+.btn.go{background:var(--gold);border-color:var(--gold);color:#2a1a02}
+.result{font-weight:800;min-height:1.5em}
+.result.good{color:var(--ok)}.result.bad{color:var(--no)}
+.pill{font:800 .95rem var(--body);padding:8px 14px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;text-align:left}
+.pill[aria-pressed="true"]{border-color:var(--ocean);background:var(--ocean);color:var(--bg)}
+.pill.right{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.pill.wrong{background:var(--no-soft);border-color:var(--no);color:var(--no)}
+.q{display:grid;gap:8px;padding:14px 16px;border-radius:14px;background:var(--panel);border:2px solid var(--line)}
+.q p{margin:0;font-weight:700}
+.q.right{border-color:var(--ok)}.q.wrong{border-color:var(--no)}
+.num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ocean-soft);color:var(--ocean);font-weight:900;font-size:.9rem;margin-right:6px}
+.gap{display:inline-block;min-width:5.5em;border-bottom:3px solid var(--muted);text-align:center;font-weight:900;color:var(--ocean)}
+.why{color:var(--muted);font-weight:600;font-size:.95rem}
+.k-h{color:var(--ocean);font-weight:900}.k-e{color:var(--ever);font-weight:900}.k-n{color:var(--never);font-weight:900}.k-f{color:var(--for);font-weight:900}.k-s{color:var(--since);font-weight:900}.k-p{color:var(--gold);font-weight:900}
+
+.uses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px}
+@media (max-width:760px){.uses{grid-template-columns:minmax(0,1fr)}}
+.use{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;gap:6px}
+.use svg{width:100%;height:auto}
+.use b{font-family:var(--display);font-weight:400;font-size:1.05rem}
+.use p{margin:0;font-weight:700}
+.formula{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:14px 18px;margin-bottom:16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-weight:900;font-size:1.05rem}
+.blk{padding:6px 12px;border-radius:10px;background:var(--line)}.blk.h{background:var(--ocean-soft);color:var(--ocean)}.blk.p{background:var(--since-soft)}
+.forms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}
+@media (max-width:760px){.forms{grid-template-columns:minmax(0,1fr)}}
+.fm{background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:12px 14px}
+.fm p{margin:2px 0;font-weight:700}
+.tip{background:var(--ocean-soft);border-radius:14px;padding:12px 16px;font-weight:700}
+
+/* records quiz */
+.recs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.rec{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:8px;align-content:start}
+.rec svg{width:64px;height:64px}
+.rec .top2{display:flex;gap:12px;align-items:center}
+.rec .fact{display:none;background:var(--ever-soft);border-radius:10px;padding:8px 10px;font-weight:700}
+.rec.open .fact{display:block}
+
+/* for/since */
+.fs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px}
+@media (max-width:700px){.fs{grid-template-columns:minmax(0,1fr)}}
+.fbox{border-radius:16px;padding:14px 16px;border:2px solid}
+.fbox.for{border-color:var(--for);background:var(--for-soft)}.fbox.since{border-color:var(--since);background:var(--since-soft)}
+.fbox h3{font-family:var(--display);font-weight:400;font-size:1.6rem;margin:0}
+.fbox.for h3{color:var(--for)}.fbox.since h3{color:var(--since)}
+.fbox p{margin:4px 0;font-weight:700}
+.tl{overflow-x:auto;margin-bottom:16px}.tl svg{min-width:560px;width:100%;height:auto;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.tchip{background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:10px 12px;display:grid;gap:6px;justify-items:center;min-width:150px}
+.tchip b{font-size:1.05rem}
+.tchip.right{border-color:var(--ok)}.tchip.wrong{border-color:var(--no)}
+.me{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:12px 14px;border-radius:14px;background:var(--panel);border:2px solid var(--line)}
+.me p{margin:0;font-weight:800}
+.out{background:var(--for-soft);border-radius:16px;padding:14px 18px;margin-top:12px}
+.out p{margin:4px 0;font-weight:800}
+
+/* compound nouns */
+.cn{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:12px}
+.cnc{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:12px;display:grid;gap:6px;justify-items:center;text-align:center;cursor:pointer;color:var(--ink);font:inherit}
+.cnc svg{width:84px;height:84px}
+.cnc b{font-family:var(--display);font-weight:400;font-size:1.1rem}
+.cnc .a{color:var(--health)}
+.cnc span.es{font-size:.9rem;color:var(--muted)}
+.cnc.hide b,.cnc.hide span.es{visibility:hidden}
+.builder{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:600px){.builder{grid-template-columns:minmax(0,1fr)}}
+.col{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:12px;display:grid;gap:8px;align-content:start}
+.col h3{margin:0}
+.made{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.made span{background:var(--health-soft);color:var(--health);border-radius:999px;padding:6px 12px;font-weight:900}
+.tips{background:var(--panel);border:3px solid var(--health);border-radius:18px;padding:16px 18px}
+.tips h3{font-family:var(--display);font-weight:400;font-size:1.6rem;color:var(--health)}
+footer{color:var(--muted);font-size:.9rem;margin-top:30px}
+@media (prefers-reduced-motion:no-preference){.pill,.q{transition:background .15s,border-color .15s}}
+</style>
+</head>
+<body>
+<header class="top"><div class="inner">
+  <div class="eyebrow">Unit 4 · Grammar in context · Developing vocabulary · pages 46–47</div>
+  <h1>Have You Ever? For &amp; Since</h1>
+  <p>Present perfect with <b>ever</b> and <b>never</b>, <b>for</b> and <b>since</b>, and compound nouns for health.</p>
+</div></header>
+
+<nav aria-label="Activities"><div class="inner" role="tablist">
+  <span class="grp">ever / never</span>
+  <button class="tab" role="tab" aria-selected="true" data-p="uses">How we use it</button>
+  <button class="tab" role="tab" aria-selected="false" data-p="forms">Forms</button>
+  <button class="tab" role="tab" aria-selected="false" data-p="dialog">Dialogue</button>
+  <button class="tab" role="tab" aria-selected="false" data-p="records">Done that?</button>
+  <button class="tab" role="tab" aria-selected="false" data-p="never">Where's never?</button>
+  <span class="grp">for / since</span>
+  <button class="tab f" role="tab" aria-selected="false" data-p="fs">for or since?</button>
+  <button class="tab f" role="tab" aria-selected="false" data-p="facts">Health history</button>
+  <button class="tab f" role="tab" aria-selected="false" data-p="me">How long…?</button>
+  <span class="grp">Vocabulary</span>
+  <button class="tab h" role="tab" aria-selected="false" data-p="cn">Compound nouns</button>
+  <button class="tab h" role="tab" aria-selected="false" data-p="tips">Health tips</button>
+  <button class="tab h" role="tab" aria-selected="false" data-p="more">More compounds</button>
+</div></nav>
+
+<main><div class="inner">
+
+<!-- USES -->
+<section id="p-uses" role="tabpanel">
+  <h2>Three ways to use the present perfect</h2>
+  <p class="hint">Activity 1a. Read each example and match it to its use. <span class="es">Relaciona cada ejemplo con su uso.</span></p>
+  <div class="uses">
+    <div class="use"><svg viewBox="0 0 200 50" aria-hidden="true"><line x1="10" y1="25" x2="190" y2="25" stroke="var(--line)" stroke-width="6"/><circle cx="60" cy="25" r="7" fill="var(--ever)"/><circle cx="120" cy="25" r="7" fill="var(--ever)"/><text x="60" y="12" text-anchor="middle" font-size="12" fill="var(--muted)">?</text><text x="120" y="12" text-anchor="middle" font-size="12" fill="var(--muted)">?</text><circle cx="185" cy="25" r="8" fill="var(--never)"/></svg><b>a · Experience</b><p>an experience at an unspecified moment in the past (we don't say when)</p></div>
+    <div class="use"><svg viewBox="0 0 200 50" aria-hidden="true"><line x1="10" y1="25" x2="190" y2="25" stroke="var(--line)" stroke-width="6"/><circle cx="100" cy="25" r="7" fill="var(--ocean)"/><path d="M108 25 h64" stroke="var(--ocean)" stroke-width="3" stroke-dasharray="5 4"/><path d="M172 18 l10 7 l-10 7z" fill="var(--ocean)"/><circle cx="185" cy="25" r="8" fill="var(--never)"/></svg><b>b · Result now</b><p>a past action which has a result in the present</p></div>
+    <div class="use"><svg viewBox="0 0 200 50" aria-hidden="true"><line x1="10" y1="25" x2="190" y2="25" stroke="var(--line)" stroke-width="6"/><rect x="60" y="19" width="125" height="12" rx="6" fill="var(--for)"/><circle cx="185" cy="25" r="8" fill="var(--never)"/></svg><b>c · Continues now</b><p>a situation that started in the past and continues to the present</p></div>
+  </div>
+  <div class="stack" id="uses"></div>
+  <div class="row" style="margin-top:12px"><button class="btn go" id="usesCheck">Check</button><button class="btn" id="usesReset">Try again</button><span class="result" id="usesRes" aria-live="polite"></span></div>
+</section>
+
+<!-- FORMS -->
+<section id="p-forms" role="tabpanel" hidden>
+  <h2>The form</h2>
+  <p class="hint">Activity 1b–1d. <span class="es">Cómo se forma y dónde van ever y never.</span></p>
+  <div class="formula"><span class="blk h">have / has</span>+<span class="blk p">past participle</span><span style="font-weight:600;color:var(--muted)">(the present simple of <b>have</b> + the past participle of the main verb)</span></div>
+  <div class="forms">
+    <div class="fm"><h3>Affirmative</h3><p>He <span class="k-h">has</span> <span class="k-p">visited</span> the doctor.</p><p>I <span class="k-h">'ve</span> <span class="k-p">seen</span> it.</p></div>
+    <div class="fm"><h3>Negative</h3><p>He <span class="k-h">hasn't</span> <span class="k-p">visited</span> the doctor.</p><p>I've <span class="k-n">never</span> <span class="k-p">seen</span> it.</p></div>
+    <div class="fm"><h3>Question</h3><p><span class="k-h">Has</span> he <span class="k-p">visited</span> the doctor?</p><p><span class="k-h">Have</span> you <span class="k-e">ever</span> <span class="k-p">seen</span> it?</p></div>
+  </div>
+  <div class="tip">⭐ <span class="k-e">Ever</span> = at any time in your life · <span class="k-n">Never</span> = at no time in your life. Both go <b>before</b> the past participle: Have you <span class="k-e">ever</span> walked…? · I've <span class="k-n">never</span> done that.</div>
+  <h3 style="margin-top:22px">Choose the correct form</h3>
+  <div class="stack" id="forms"></div>
+  <div class="row" style="margin-top:12px"><button class="btn go" id="formsCheck">Check</button><button class="btn" id="formsReset">Try again</button><span class="result" id="formsRes" aria-live="polite"></span></div>
+</section>
+
+<!-- DIALOG -->
+<section id="p-dialog" role="tabpanel" hidden>
+  <h2>Complete the dialogue</h2>
+  <p class="hint">Like Activity 2: choose the present perfect form. <span class="es">Completa el diálogo con el presente perfecto.</span></p>
+  <div class="stack" id="dlg"></div>
+  <div class="row" style="margin-top:12px"><button class="btn go" id="dlgCheck">Check</button><button class="btn" id="dlgReset">Try again</button><button class="btn" id="dlgSay">Listen</button><span class="result" id="dlgRes" aria-live="polite"></span></div>
+</section>
+
+<!-- RECORDS -->
+<section id="p-records" role="tabpanel" hidden>
+  <h2>Has anybody ever really done that?</h2>
+  <p class="hint">Activity 3. Choose the right form, then guess: <b>Yes</b> or <b>No</b>? Tap “Reveal” to see. <span class="es">Elige la forma correcta y adivina si alguien lo ha hecho.</span></p>
+  <div class="recs" id="recs"></div>
+</section>
+
+<!-- NEVER POSITION -->
+<section id="p-never" role="tabpanel" hidden>
+  <h2>Is never in the correct place?</h2>
+  <p class="hint">Activity 4a. If not, choose the correct sentence. <span class="es">¿Está never en el lugar correcto?</span></p>
+  <div class="stack" id="nev"></div>
+  <div class="row" style="margin-top:12px"><button class="btn go" id="nevCheck">Check</button><button class="btn" id="nevReset">Try again</button><span class="result" id="nevRes" aria-live="polite"></span></div>
+</section>
+
+<!-- FOR / SINCE -->
+<section id="p-fs" role="tabpanel" hidden>
+  <h2>for or since?</h2>
+  <div class="fs">
+    <div class="fbox for"><h3>for</h3><p>+ a <b>period</b> of time (how long)</p><p>I've lived in Spain <span class="k-f">for</span> two years.</p><p class="es">for two years, for an hour, for three days</p></div>
+    <div class="fbox since"><h3>since</h3><p>+ a <b>moment</b> in time (when it started)</p><p>I've lived in London <span class="k-s">since</span> 2010.</p><p class="es">since Friday, since 7th February, since I was five</p></div>
+  </div>
+  <div class="tl"><svg viewBox="0 0 600 110" role="img" aria-label="Timeline: since marks the starting point, for measures the whole period until now"><line x1="20" y1="60" x2="580" y2="60" stroke="var(--line)" stroke-width="6"/><circle cx="150" cy="60" r="10" fill="var(--since)"/><text x="150" y="96" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="15" fill="var(--since)">since 2023</text><rect x="150" y="30" width="400" height="10" rx="5" fill="var(--for)"/><text x="350" y="22" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="15" fill="var(--for)">for three years</text><circle cx="555" cy="60" r="10" fill="var(--never)"/><text x="555" y="96" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="15" fill="var(--ink)">now</text></svg></div>
+  <div class="tip" style="margin-bottom:18px">Q: <b>How long</b> have you been in this room? A: For one hour. → <b>How long</b> asks about <b>duration</b>, not frequency.</div>
+  <h3>Moment (since) or period (for)?</h3>
+  <p class="hint" style="margin-bottom:10px">Activity 5b. <span class="es">¿Es un momento o un periodo?</span></p>
+  <div class="chips" id="mp"></div>
+  <div class="row" style="margin:12px 0 26px"><button class="btn go" id="mpCheck">Check</button><button class="btn" id="mpReset">Try again</button><span class="result" id="mpRes" aria-live="polite"></span></div>
+  <h3>Complete with for or since</h3>
+  <div class="stack" id="fsq"></div>
+  <div class="row" style="margin-top:12px"><button class="btn go" id="fsqCheck">Check</button><button class="btn" id="fsqReset">Try again</button><span class="result" id="fsqRes" aria-live="polite"></span></div>
+</section>
+
+<!-- FACTS -->
+<section id="p-facts" role="tabpanel" hidden>
+  <h2>Health history</h2>
+  <p class="hint">Activity 6. Choose the verb form and the correct time expression. <span class="es">Elige el verbo y la expresión de tiempo correcta.</span></p>
+  <div class="stack" id="facts"></div>
+  <div class="row" style="margin-top:12px"><button class="btn go" id="factsCheck">Check</button><button class="btn" id="factsReset">Try again</button><span class="result" id="factsRes" aria-live="polite"></span></div>
+</section>
+
+<!-- ME -->
+<section id="p-me" role="tabpanel" hidden>
+  <h2>How long have you…?</h2>
+  <p class="hint">Activities 7–8. Complete the sentences about you. Then ask your partner. <span class="es">Escribe sobre ti y pregúntale a tu compañero.</span></p>
+  <div class="stack" id="me"></div>
+  <div class="out" id="meOut" aria-live="polite"><p>Your sentences will appear here.</p></div>
+</section>
+
+<!-- COMPOUND NOUNS -->
+<section id="p-cn" role="tabpanel" hidden>
+  <h2>Compound nouns: health problems</h2>
+  <p class="hint">Activity 1. Two words together make a new noun. Tap a word from A, then a word from B. <span class="es">Une una palabra de A con una de B.</span></p>
+  <div class="builder">
+    <div class="col"><h3>A</h3><div class="stack" style="gap:6px" id="colA"></div></div>
+    <div class="col"><h3>B</h3><div class="stack" style="gap:6px" id="colB"></div></div>
+  </div>
+  <div class="result" id="cnRes" aria-live="polite" style="margin-top:10px"></div>
+  <div class="made" id="made"></div>
+  <h3 style="margin-top:24px">Learn them</h3>
+  <div class="cn" id="cnCards"></div>
+</section>
+
+<!-- TIPS -->
+<section id="p-tips" role="tabpanel" hidden>
+  <div class="tips">
+    <h3>HEALTH TIPS</h3>
+    <p class="hint" style="margin-bottom:12px">Activity 2. Complete the tips with the compound nouns. <span class="es">Completa los consejos.</span></p>
+    <div class="stack" id="tips"></div>
+    <div class="row" style="margin-top:12px"><button class="btn go" id="tipsCheck">Check</button><button class="btn" id="tipsReset">Try again</button><span class="result" id="tipsRes" aria-live="polite"></span></div>
+  </div>
+</section>
+
+<!-- MORE -->
+<section id="p-more" role="tabpanel" hidden>
+  <h2>More health compound nouns</h2>
+  <p class="hint">Activity 3. Complete with: <b>centre · chair · killer · kit · room</b>. Then ask and answer with a partner. <span class="es">Completa y luego pregunta a tu compañero.</span></p>
+  <div class="stack" id="more"></div>
+  <div class="row" style="margin-top:12px"><button class="btn go" id="moreCheck">Check</button><button class="btn" id="moreReset">Try again</button><span class="result" id="moreRes" aria-live="polite"></span></div>
+</section>
+
+<footer>Unit 4 · Present perfect with ever/never and for/since · Compound nouns for health (Student's book pages 46–47).</footer>
+</div></main>
+
+<script>
+const $=id=>document.getElementById(id);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+function el(t,c,h){const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;}
+function speak(t){try{const s=window.speechSynthesis;if(!s)return;s.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.9;s.speak(u);}catch(e){}}
+function pills(c,opts,onPick){opts.forEach(o=>{const b=el("button","pill",o.label);b.type="button";b.dataset.v=o.v;b.setAttribute("aria-pressed","false");
+  b.onclick=()=>{c.querySelectorAll(".pill").forEach(x=>{x.setAttribute("aria-pressed","false");x.classList.remove("right","wrong");});b.setAttribute("aria-pressed","true");onPick&&onPick(b);};c.appendChild(b);});}
+function setRes(id,s,t){const r=$(id);r.className="result "+(s===t?"good":"bad");r.textContent=s===t?"Excellent! "+s+" / "+t:s+" / "+t+" · check the red ones and try again.";}
+function checkAll(box,resId,sel){let s=0;const qs=box.querySelectorAll(sel||".q");qs.forEach(q=>{const p=q.querySelector('.pill[aria-pressed="true"]');const ok=p&&q.dataset.ans.split("|").includes(p.dataset.v);if(ok)s++;q.classList.remove("right","wrong");q.classList.add(ok?"right":"wrong");const w=q.querySelector(".why");if(w)w.hidden=!ok;});setRes(resId,s,qs.length);}
+function gapQs(box,items,opts){box.innerHTML="";items.forEach((it,i)=>{const q=el("div","q","<p><span class='num'>"+(i+1)+"</span>"+it[0]+" <span class='gap'>?</span> "+it[1]+"</p>");q.dataset.ans=it[2];const r=el("div","row");q.appendChild(r);
+  pills(r,shuffle(opts(it)).map(t=>({label:t,v:t})),b=>q.querySelector(".gap").textContent=b.textContent);if(it[4]){const w=el("div","why",it[4]);w.hidden=true;q.appendChild(w);}box.appendChild(q);});}
+document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-selected",String(x===t)));document.querySelectorAll("[role=tabpanel]").forEach(p=>p.hidden=p.id!=="p-"+t.dataset.p);window.scrollTo({top:0});}));
+
+/* USES */
+const USES=[["Q: Have you ever walked in the street looking at your smartphone? A: Yes, I have. / No, I've never done that.","a"],["You've played the same video game for two hours now.","c"],["They have invented apps which can lock your phone.","b"],["I've broken my leg, so I can't play soccer today.","b"],["She has lived in this town since she was a baby.","c"],["Have you ever eaten sushi?","a"]];
+function buildUses(){$("uses").innerHTML="";$("usesRes").textContent="";USES.forEach((u,i)=>{const q=el("div","q","<p><span class='num'>"+(i+1)+"</span>"+u[0]+"</p>");q.dataset.ans=u[1];const r=el("div","row");q.appendChild(r);pills(r,[{label:"a · experience",v:"a"},{label:"b · result now",v:"b"},{label:"c · continues now",v:"c"}]);$("uses").appendChild(q);});}
+$("usesCheck").onclick=()=>checkAll($("uses"),"usesRes");$("usesReset").onclick=buildUses;buildUses();
+
+/* FORMS */
+const FORMS=[["Affirmative: He","the doctor.","has visited",["has visited","have visited","has visit"]],["Negative: He","the doctor.","hasn't visited",["hasn't visited","didn't visited","hasn't visit"]],["Question:","he visited the doctor?","Has",["Has","Have","Did"]],["","means 'at any time in your life'.","Ever",["Ever","Never"]],["","means 'at no time in your life'.","Never",["Ever","Never"]],["Ever and never go","the past participle.","before",["before","after"]]];
+function buildForms(){gapQs($("forms"),FORMS,it=>it[3]);$("formsRes").textContent="";}
+$("formsCheck").onclick=()=>checkAll($("forms"),"formsRes");$("formsReset").onclick=buildForms;buildForms();
+
+/* DIALOG (own) */
+const DLG=[["Ana:","you","about Leo?","Have ... heard",["Have ... heard","Did ... hear","Has ... heard"],"(hear)"],["Ben: No. What","to him?","","has happened",["has happened","have happened","has happen"],"(happen)"],["Ana: He","an accident. He fell off his skateboard.","","has had",["has had","have had","has have"],"(have)"],["Ben: Oh no!","he","anything?","Has ... broken",["Has ... broken","Has ... broke","Have ... broken"],"(break)"],["Ana: No, he was lucky. But he was looking at his phone!","he ever","a skateboard helmet?","Has ... worn",["Has ... worn","Has ... wore","Did ... worn"],"(wear)"],["Ben: No, he","one. Maybe now he will!","","has never worn",["has never worn","never has worn","hasn't never worn"],"(never / wear)"]];
+function buildDlg(){$("dlg").innerHTML="";$("dlgRes").textContent="";DLG.forEach((d,i)=>{const parts=d[3].split(" ... ");const html=parts.length===2?d[0]+" <span class='gap'>?</span> "+d[1]+" <span class='gap'>?</span> "+d[2]:d[0]+" <span class='gap'>?</span> "+d[1]+" "+d[2];
+  const q=el("div","q","<p><span class='num'>"+"abcdef"[i]+"</span>"+html+" <span class='why' style='display:inline'>"+d[5]+"</span></p>");q.dataset.ans=d[3];const r=el("div","row");q.appendChild(r);
+  pills(r,shuffle(d[4]).map(t=>({label:t.replace(" ... "," … "),v:t})),b=>{const g=q.querySelectorAll(".gap"),p=b.dataset.v.split(" ... ");g.forEach((x,k)=>x.textContent=p[k]||"");});$("dlg").appendChild(q);});}
+$("dlgCheck").onclick=()=>checkAll($("dlg"),"dlgRes");$("dlgReset").onclick=buildDlg;
+$("dlgSay").onclick=()=>speak("Have you heard about Leo? No. What has happened to him? He has had an accident. He fell off his skateboard. Oh no! Has he broken anything? No, he was lucky. But he was looking at his phone! Has he ever worn a skateboard helmet? No, he has never worn one. Maybe now he will!");buildDlg();
+
+/* RECORDS */
+const IC={fall:'<svg viewBox="0 0 64 64"><path d="M10 20 q22 -18 44 0z" fill="#e0457b"/><path d="M10 20 L32 40 L54 20" stroke="#9aa3ad" stroke-width="2" fill="none"/><circle cx="32" cy="46" r="7" fill="#f0c09a"/><rect x="28" y="52" width="8" height="10" fill="#0b5a8a"/></svg>',
+breath:'<svg viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#1c6ea4"/><circle cx="32" cy="30" r="9" fill="#f0c09a"/><rect x="24" y="26" width="16" height="7" rx="3" fill="#bfe3f5"/><g fill="#ffffff" opacity=".8"><circle cx="44" cy="16" r="3"/><circle cx="48" cy="8" r="2"/></g><text x="32" y="58" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">20+ min</text></svg>',
+dive:'<svg viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#0b3a5a"/><path d="M32 6 v40" stroke="#5fcbe8" stroke-width="3" stroke-dasharray="4 3"/><circle cx="32" cy="50" r="6" fill="#f0c09a"/><text x="32" y="22" text-anchor="middle" font-size="11" font-weight="900" fill="#fff">200 m</text></svg>',
+run:'<svg viewBox="0 0 64 64"><circle cx="36" cy="12" r="7" fill="#b07a4f"/><path d="M34 20 l-6 18 l10 8 l-4 14 M28 38 l-12 6 M32 26 l12 6 M32 26 l-12 -2" stroke="#f2b01e" stroke-width="6" fill="none" stroke-linecap="round"/><text x="50" y="60" text-anchor="middle" font-size="11" font-weight="900" fill="#c0392b">2h</text></svg>',
+swim:'<svg viewBox="0 0 64 64"><path d="M0 40 q8 -6 16 0 t16 0 t16 0 t16 0 v24 h-64z" fill="#3d9a3a" opacity=".5"/><path d="M0 44 q8 -6 16 0 t16 0 t16 0 t16 0" stroke="#5fcbe8" stroke-width="4" fill="none"/><circle cx="28" cy="34" r="6" fill="#f0c09a"/><path d="M34 34 l14 -6" stroke="#f0c09a" stroke-width="5" stroke-linecap="round"/></svg>',
+bone:'<svg viewBox="0 0 64 64"><path d="M14 18 a6 6 0 1 1 8 -6 l22 22 a6 6 0 1 1 6 8 a6 6 0 1 1 -8 6 l-22 -22 a6 6 0 1 1 -6 -8z" fill="#f6efe2" stroke="#c9b88a" stroke-width="2"/><text x="44" y="18" font-size="12" font-weight="900" fill="#c0392b">400+</text></svg>'};
+const RECS=[
+ {ic:"fall",pre:"Nobody",post:"10,000 metres without a parachute and survived.",ans:"has ever fallen",opts:["has ever fallen","has ever fell","have ever fallen"],yes:true,fact:"Yes! In 1972, a flight attendant fell more than 10,000 m when her plane broke apart, and she survived."},
+ {ic:"breath",pre:"",post:"anybody ever stopped breathing for more than 20 minutes?",ans:"Has",opts:["Has","Have","Did"],yes:true,fact:"Yes. Some free divers have held their breath for more than 20 minutes (after breathing pure oxygen)."},
+ {ic:"dive",pre:"Nobody",post:"more than 200 metres underwater without oxygen.",ans:"has ever dived",opts:["has ever dived","has ever dive","have never dived"],yes:true,fact:"Yes! Free divers have gone deeper than 200 m on one breath."},
+ {ic:"run",pre:"",post:"anyone ever run a marathon in under two hours?",ans:"Has",opts:["Has","Have","Is"],yes:true,fact:"Yes, but only in a special event in 2019, not in an official race."},
+ {ic:"swim",pre:"Nobody",post:"the whole of the Amazon River.",ans:"has ever swum",opts:["has ever swum","has ever swam","has ever swimmed"],yes:true,fact:"Yes! In 2007, a swimmer swam the Amazon, more than 5,000 km, in 66 days."},
+ {ic:"bone",pre:"",post:"anybody ever broken over 400 bones in their lifetime?",ans:"Has",opts:["Has","Have","Did"],yes:"maybe",fact:"A famous stunt motorcyclist said he broke 433 bones! But an adult has only 206 bones, so many were the same bones broken again."}];
+RECS.forEach((r,i)=>{const c=el("div","rec q");c.dataset.ans=r.ans;c.innerHTML="<div class='top2'>"+IC[r.ic]+"<p><span class='num'>"+(i+1)+"</span>"+(r.pre?r.pre+" ":"")+"<span class='gap'>?</span> "+r.post+"</p></div>";
+  const row=el("div","row");c.appendChild(row);pills(row,shuffle(r.opts).map(t=>({label:t,v:t})),b=>{c.querySelector(".gap").textContent=b.textContent;const ok=b.dataset.v===r.ans;b.classList.add(ok?"right":"wrong");});
+  const g=el("div","row","<span style='font-weight:800'>Your guess:</span>");const gp=el("div","row");pills(gp,[{label:"Yes",v:"y"},{label:"No",v:"n"}]);g.appendChild(gp);c.appendChild(g);
+  const rv=el("button","btn","Reveal");rv.type="button";rv.style.justifySelf="start";rv.onclick=()=>{c.classList.add("open");speak(r.fact);};c.appendChild(rv);c.appendChild(el("div","fact",r.fact));$("recs").appendChild(c);});
+
+/* NEVER POSITION */
+const NEV=[["I have worn never glasses or contact lenses.",false,"I have never worn glasses or contact lenses."],["I never have taken medicine that tasted good.",false,"I have never taken medicine that tasted good."],["My family and I have never played a video game all together.",true,""],["I have had a broken arm never.",false,"I have never had a broken arm."],["I have never watched a hospital drama on TV.",true,""],["My best friend never has had an accident while walking with a mobile phone.",false,"My best friend has never had an accident while walking with a mobile phone."]];
+function buildNev(){$("nev").innerHTML="";$("nevRes").textContent="";NEV.forEach((n,i)=>{const q=el("div","q","<p><span class='num'>"+(i+1)+"</span>"+n[0]+"</p>");q.dataset.ans=n[1]?"ok":"bad";const r=el("div","row");q.appendChild(r);
+  pills(r,[{label:"✓ Correct",v:"ok"},{label:"✗ Wrong place",v:"bad"}]);const w=el("div","why",n[1]?"Correct: never goes between have and the past participle.":"Correct sentence: "+n[2]);w.hidden=true;q.appendChild(w);$("nev").appendChild(q);});}
+$("nevCheck").onclick=()=>checkAll($("nev"),"nevRes");$("nevReset").onclick=buildNev;buildNev();
+
+/* MOMENT / PERIOD */
+const MP=[["7th February","M"],["an hour","P"],["five years","P"],["Friday","M"],["the age of five","M"],["the day I met you","M"],["three days","P"],["20 minutes","P"],["2015","M"],["a long time","P"]];
+function buildMP(){$("mp").innerHTML="";$("mpRes").textContent="";shuffle(MP).forEach(m=>{const c=el("div","tchip q","<b>"+m[0]+"</b>");c.dataset.ans=m[1];const r=el("div","row");c.appendChild(r);pills(r,[{label:"since · moment",v:"M"},{label:"for · period",v:"P"}]);$("mp").appendChild(c);});}
+$("mpCheck").onclick=()=>checkAll($("mp"),"mpRes");$("mpReset").onclick=buildMP;buildMP();
+const FSQ=[["I've lived in this city","2019.","since"],["We've had our dog","six years.","for"],["She hasn't been sick","last winter.","since"],["They've known each other","they were five.","since"],["I've waited for the bus","twenty minutes!","for"],["He's played the guitar","a long time.","for"]];
+function buildFSQ(){gapQs($("fsq"),FSQ,()=>["for","since"]);$("fsqRes").textContent="";}
+$("fsqCheck").onclick=()=>checkAll($("fsq"),"fsqRes");$("fsqReset").onclick=buildFSQ;buildFSQ();
+
+/* FACTS */
+const FACTS=[
+ ["People","the main active ingredient in aspirin","have used","since at least 400 BC",["have used","has used","used"],["since at least 400 BC","for at least 400 BC"]],
+ ["The International Red Cross and Red Crescent movement","","has existed","since 1863",["has existed","have existed","exists"],["since 1863","for 1863"]],
+ ["Doctors","how to do heart transplants","have known","for about 50 years",["have known","has knew","have knew"],["for about 50 years","since about 50 years"]],
+ ["People","things with microscopes","have studied","since about 1600",["have studied","has studied","have study"],["since about 1600","for about 1600"]],
+ ["It","possible to X-ray the body","has been","for more than 120 years",["has been","have been","has be"],["for more than 120 years","since more than 120 years"]]];
+function buildFacts(){$("facts").innerHTML="";$("factsRes").textContent="";FACTS.forEach((f,i)=>{const q=el("div","q","<p><span class='num'>"+(i+1)+"</span>"+f[0]+" <span class='gap'>?</span> "+f[1]+" <span class='gap'>?</span>.</p>");
+  const r1=el("div","row");const r2=el("div","row");q.appendChild(r1);q.appendChild(r2);q._a=[f[2],f[3]];
+  pills(r1,shuffle(f[4]).map(t=>({label:t,v:t})),b=>q.querySelectorAll(".gap")[0].textContent=b.textContent);pills(r2,shuffle(f[5]).map(t=>({label:t,v:t})),b=>q.querySelectorAll(".gap")[1].textContent=b.textContent);$("facts").appendChild(q);});}
+$("factsCheck").onclick=()=>{let s=0;$("facts").querySelectorAll(".q").forEach(q=>{const a=q.querySelectorAll(".row")[0].querySelector('[aria-pressed="true"]'),b=q.querySelectorAll(".row")[1].querySelector('[aria-pressed="true"]');const ok=a&&b&&a.dataset.v===q._a[0]&&b.dataset.v===q._a[1];if(ok)s++;q.classList.remove("right","wrong");q.classList.add(ok?"right":"wrong");});setRes("factsRes",s,FACTS.length);};
+$("factsReset").onclick=buildFacts;buildFacts();
+
+/* ME */
+const ME=[["I've known my best friend",["for two years","for five years","since I was little","since primary school"]],["I've had a mobile phone",["for one year","for three years","since I was ten","— I've never had one!"]],["I haven't caught a cold",["for a month","for a long time","since last winter","since last week"]],["I've been able to swim",["for many years","since I was six","since last summer","— I can't swim yet!"]],["I've lived in my house",["for two years","for ten years","since I was born","since 2020"]]];
+const meA={};
+ME.forEach((m,i)=>{const q=el("div","me","<p>"+m[0]+" …</p>");const r=el("div","row");q.appendChild(r);pills(r,m[1].map(t=>({label:t,v:t})),b=>{const v=b.dataset.v;meA[i]=v.startsWith("—")?v.slice(2):m[0]+" "+v+".";
+  $("meOut").innerHTML="";Object.keys(meA).sort().forEach(k=>$("meOut").appendChild(el("p","",meA[k])));$("meOut").appendChild(el("p","","<span style='font-weight:600'>Now ask: “How long have you known your best friend?” · “I've known her for about four years.”</span>"));});$("me").appendChild(q);});
+
+/* COMPOUND NOUNS */
+const CN=[{a:"black",b:"eye",es:"ojo morado",ic:'<svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="34" fill="#f0c09a"/><ellipse cx="30" cy="38" rx="13" ry="11" fill="#4a3a6b"/><circle cx="30" cy="38" r="5" fill="#fff"/><circle cx="30" cy="38" r="2.5" fill="#18222e"/><circle cx="56" cy="38" r="5" fill="#fff"/><circle cx="56" cy="38" r="2.5" fill="#18222e"/><path d="M32 60 q10 -6 20 0" stroke="#18222e" stroke-width="3" fill="none"/></svg>'},
+ {a:"heart",b:"disease",es:"enfermedad cardiaca",ic:'<svg viewBox="0 0 84 84"><path d="M42 72 C 10 50, 8 22, 26 16 C 36 12, 42 22, 42 26 C 42 22, 48 12, 58 16 C 76 22, 74 50, 42 72Z" fill="#c0392b"/><path d="M14 42 h16 l6 -10 l8 20 l6 -10 h20" stroke="#fff" stroke-width="4" fill="none"/></svg>'},
+ {a:"nose",b:"bleed",es:"sangrado nasal",ic:'<svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="34" fill="#f0c09a"/><path d="M42 24 c -4 12, -10 18, -8 24 c 2 4, 14 4, 16 0 c 2 -6, -4 -12, -8 -24z" fill="#e3a67c"/><path d="M36 50 v14 M37 66 a2 2 0 1 0 0.1 0" stroke="#c0392b" stroke-width="4" stroke-linecap="round"/></svg>'},
+ {a:"sun",b:"burn",es:"quemadura de sol",ic:'<svg viewBox="0 0 84 84"><circle cx="62" cy="20" r="12" fill="#f2b01e"/><g stroke="#f2b01e" stroke-width="3"><path d="M62 2 v5 M80 20 h-5 M75 7 l-4 4 M49 7 l4 4"/></g><circle cx="36" cy="50" r="24" fill="#f08a6b"/><circle cx="28" cy="48" r="3" fill="#18222e"/><circle cx="44" cy="48" r="3" fill="#18222e"/><path d="M30 60 q6 -4 12 0" stroke="#18222e" stroke-width="3" fill="none"/></svg>'},
+ {a:"food",b:"poisoning",es:"intoxicación alimentaria",ic:'<svg viewBox="0 0 84 84"><ellipse cx="42" cy="58" rx="32" ry="10" fill="#dfe6ee"/><path d="M22 54 q20 -30 40 0z" fill="#d79a1c"/><g fill="#3d9a3a"><circle cx="34" cy="44" r="4"/><circle cx="48" cy="40" r="3"/><circle cx="44" cy="50" r="3"/></g><path d="M30 26 q4 -8 0 -14 M42 24 q4 -8 0 -14 M54 26 q4 -8 0 -14" stroke="#3d9a3a" stroke-width="3" fill="none"/></svg>'}];
+let pickA=null;const made=new Set();
+function buildCN(){$("colA").innerHTML="";$("colB").innerHTML="";
+  shuffle(CN).forEach(c=>{const b=el("button","pill",c.a);b.type="button";b.onclick=()=>{if(made.has(c.a))return;$("colA").querySelectorAll(".pill").forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");pickA=c.a;};b.dataset.v=c.a;$("colA").appendChild(b);});
+  shuffle(CN).forEach(c=>{const b=el("button","pill",c.b);b.type="button";b.dataset.v=c.b;b.onclick=()=>{if(!pickA){$("cnRes").className="result bad";$("cnRes").textContent="First choose a word from column A.";return;}
+    const pair=CN.find(x=>x.a===pickA);if(pair.b===c.b){made.add(pickA);[...$("colA").children].find(x=>x.dataset.v===pickA).classList.add("right");b.classList.add("right");const w=(pickA==="sun"?"sunburn":pickA==="nose"?"nosebleed":pickA+" "+c.b);$("made").appendChild(el("span","",w));speak(w);$("cnRes").className="result good";$("cnRes").textContent=made.size===5?"You made all 5 compound nouns!":"Yes! "+w;}
+    else{$("cnRes").className="result bad";$("cnRes").textContent=pickA+" "+c.b+"? No. Try another word.";}
+    pickA=null;$("colA").querySelectorAll(".pill").forEach(x=>x.setAttribute("aria-pressed","false"));};$("colB").appendChild(b);});}
+buildCN();
+CN.forEach(c=>{const w=c.a==="sun"?"sunburn":c.a==="nose"?"nosebleed":c.a+" "+c.b;const b=el("button","cnc",c.ic+"<b><span class='a'>"+(c.a==="sun"?"sun":c.a==="nose"?"nose":c.a)+"</span>"+(c.a==="sun"||c.a==="nose"?"":" ")+(c.a==="sun"?"burn":c.a==="nose"?"bleed":c.b)+"</b><span class='es'>"+c.es+"</span>");b.type="button";b.onclick=()=>{b.classList.toggle("hide");speak(w);};$("cnCards").appendChild(b);});
+
+/* TIPS */
+const TIPS=[["A healthy diet and regular exercise help to reduce the chances of suffering from","","heart disease"],["When you get","it can be a good idea to take a quick cool shower or bath to cool your skin.","sunburn"],["Some people used to say 'put meat on a","'. But don't! It can cause an infection.","black eye"],["When you get","it's important to drink water, but don't eat anything for the first few hours.","food poisoning"],["It's important to breathe through your mouth when you have a","","nosebleed"]];
+function buildTips(){$("tips").innerHTML="";$("tipsRes").textContent="";TIPS.forEach((t,i)=>{const q=el("div","q","<p><span class='num'>"+(i+1)+"</span>"+t[0]+" <span class='gap'>?</span>"+(t[1]?", "+t[1].replace(/^'/,"'"):".")+"</p>");q.dataset.ans=t[2];const r=el("div","row");q.appendChild(r);
+  pills(r,shuffle(["heart disease","sunburn","black eye","food poisoning","nosebleed"]).map(x=>({label:x,v:x})),b=>q.querySelector(".gap").textContent=b.textContent);$("tips").appendChild(q);});}
+$("tipsCheck").onclick=()=>checkAll($("tips"),"tipsRes");$("tipsReset").onclick=buildTips;buildTips();
+
+/* MORE */
+const MORE=[["How often have you pushed somebody in a wheel","because they couldn't walk?","chair"],["Is there a health","near your house or school? Where is it?","centre"],["Do you have a first-aid","in your house or school? Where?","kit"],["What do you do to pass the time when you are in a waiting","?","room"],["Have you ever taken a pain","? What did you take it for?","killer"]];
+function buildMore(){$("more").innerHTML="";$("moreRes").textContent="";MORE.forEach((m,i)=>{const q=el("div","q","<p><span class='num'>"+(i+1)+"</span>"+m[0]+"<span class='gap'>?</span> "+m[1]+"</p>");q.dataset.ans=m[2];const r=el("div","row");q.appendChild(r);
+  pills(r,shuffle(["centre","chair","killer","kit","room"]).map(x=>({label:x,v:x})),b=>q.querySelector(".gap").textContent=b.textContent);$("more").appendChild(q);});}
+$("moreCheck").onclick=()=>checkAll($("more"),"moreRes");$("moreReset").onclick=buildMore;buildMore();
+</script>
+</body>
+</html>
